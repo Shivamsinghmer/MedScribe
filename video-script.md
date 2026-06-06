@@ -9,9 +9,9 @@
 
 1. I taught an AI to write medical notes like a specific doctor
 2. This AI scribe learns how each doctor writes — here's how
-3. Per-user AI personalization without fine-tuning (using agent memory)
+3. Whisper mangles medical Hindi — here's how I fixed it before the LLM sees it
 4. My medical AI started prescribing in TDS and Hinglish on its own
-5. Building an AI scribe that remembers how you work
+5. Building an AI scribe that cleans, learns, and remembers how you work
 
 ---
 
@@ -28,13 +28,29 @@
 > "Here's the problem I started with. One system prompt, one house style. So every doctor got the exact same note — same length, same drug notation, same phrasing. A pediatrician and a cardiologist document completely differently, and my scribe flattened all of that into one voice. Doctors kept saying: 'this is close, but it doesn't sound like me.'"
 
 ### 3. Live demo — 2 min
-**On screen:** Start a new session from the dashboard → `/session/:id`.
+**On screen:** Start a new session from the dashboard → `/session/:id`. The screen shows just the mic button and the live transcript area — nothing else.
 
-> "So let me run a real consultation. I hit the mic and talk through a case."
+> "So let me run a real consultation. The page is deliberately minimal while recording — just the mic, the waveform, and the live transcript. No distractions."
 
-**Action:** Record ~15 seconds of a sample consultation, then stop. SOAP note + prescription appear.
+**Action:** Hit record, talk through a ~15-second Hindi/Hinglish sample consultation, then hit stop.
 
-> "There's the note. Now here's the interesting part — what happens behind that 'stop' button."
+> "I stop the mic, and now watch what happens — there are two steps before the note appears."
+
+**On screen:** The two-step progress indicator lights up: first "Cleaning transcript…" (bouncing dots), then "Generating SOAP note…".
+
+> "First, the raw Whisper transcript goes through an AI cleanup pass. Whisper is great, but it phonetically mangles medical English when doctors speak it in Hindi — so 'ECG' comes out as 'एसी जी', 'Aspirin' as 'आस्प्रिेंट', 'ACS' as 'एसी एस'. The cleaner has a lookup table of these patterns and fixes them before the note ever gets written. Step two is the actual SOAP generation — from a clean transcript, not a garbled one."
+
+**On screen:** SOAP note and prescription card slide up onto the screen with the animation.
+
+> "And there's the note — it slid in from below rather than being there from the start, so the doctor knows exactly when it's ready. Every field is editable inline."
+
+**On screen:** Edit one field in the SOAP note (e.g., the Plan section). Then click "End & Save". The post-save bottom sheet slides up showing two buttons: "Print SOAP" and "Dashboard".
+
+> "After the doctor reviews and edits, they hit End & Save. Instead of immediately bouncing them to the dashboard, the app pauses and asks: do you want to print first? Clicking Print SOAP opens a clean document window — no navigation, no dark theme, no UI chrome — just the formatted note ready for the printer or a PDF."
+
+**On screen:** Show the print window briefly — clean serif layout with S/O/A/P sections.
+
+> "Now here's the interesting part — what happens behind that 'stop' button from the memory side."
 
 **On screen:** Open `src/lib/hindsight.js`. Scroll to `recallDoctorMemory`.
 
@@ -53,9 +69,9 @@
 > "And this is the before-and-after. Day one: 'Advise rest, paracetamol three times daily, follow up if needed.' After about ten sessions with a doctor who writes terse plans and uses standard abbreviations: 'Symptomatic care. Review after 3 days. Paracetamol 500 TDS.' I never told it to write short plans or use TDS. It watched, Hindsight remembered, and the next note bent toward that doctor's style."
 
 ### 4. One key takeaway — 30 sec
-**On screen:** The `recall → inject → generate → retain` flow in `src/app/api/structure/route.js`.
+**On screen:** The full pipeline: `clean transcript → recall → inject → generate → retain`, shown across `src/app/api/clean-transcript/route.js` and `src/app/api/structure/route.js`.
 
-> "Here's what surprised me: I went in expecting to extract structured preferences myself. Storing plain prose and letting the memory layer decide what mattered worked better — it surfaced patterns I'd never have thought to capture. The whole personalization mechanism is just two function calls bracketing one LLM request: recall before, retain after. Personalization turned out to be a memory problem, not a training problem. Thanks for watching."
+> "Here's what surprised me building this: there were actually two garbage-in problems to solve, not one. The first was Whisper mangling medical terms — fixed with a targeted cleaning pass before the LLM ever sees the text. The second was personalization — fixed by storing plain prose and letting the memory layer decide what mattered, rather than me extracting structured preferences myself. Both problems had the same shape: clean the input, then let the model do what it's good at. Personalization turned out to be a memory problem, not a training problem. Thanks for watching."
 
 ---
 
