@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MedScribe — SOAP Note</title>
+<style>
+  :root {
+    --bg:     #111111;
+    --bg2:    #1a1a1a;
+    --fg:     #e8e3da;
+    --muted:  #8e8a83;
+    --line:   #2a2a2a;
+    --badge:  #e8e3da;
+    --badge-fg: #111111;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap { max-width: 880px; margin: 0 auto; padding: 28px 32px 32px; }
+
+  /* Brand */
+  .brand {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-bottom: 14px; border-bottom: 1px solid var(--line); margin-bottom: 18px;
+  }
+  .brand .logo { font-weight: 800; font-size: 17px; letter-spacing: -0.02em; color: var(--fg); }
+  .brand .meta { color: var(--muted); font-size: 10px; letter-spacing: 0.07em; text-transform: uppercase; }
+
+  /* Heading */
+  h1 { font-size: 26px; letter-spacing: -0.025em; line-height: 1.1; margin: 0 0 6px; color: var(--fg); }
+  .subtitle { color: var(--muted); font-size: 13px; margin: 0 0 16px; }
+
+  /* Info pills — 4-col */
+  .info-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 8px; margin-bottom: 18px; }
+  .pill {
+    background: var(--bg2); border: 1px solid var(--line);
+    border-radius: 10px; padding: 10px 14px;
+  }
+  .pill .k { font-size: 9px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); margin-bottom: 3px; }
+  .pill .v { font-size: 13px; font-weight: 500; color: var(--fg); }
+
+  /* SOAP 2×2 */
+  .soap-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+  .soap-card { background: var(--bg2); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+  .soap-card .header { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .letter {
+    font-size: 14px; font-weight: 800;
+    width: 28px; height: 28px; border-radius: 7px;
+    background: var(--badge); color: var(--badge-fg);
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .section-label { font-size: 9px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+  .soap-card h3 { font-size: 13px; font-weight: 600; margin: 0; color: var(--fg); }
+  .soap-card p { margin: 0 0 5px; font-size: 12px; line-height: 1.55; color: var(--muted); }
+  .soap-card p strong { color: var(--fg); font-weight: 600; }
+  .soap-card ul { margin: 0; padding-left: 16px; font-size: 12px; line-height: 1.6; color: var(--muted); }
+  .soap-card li { margin-bottom: 2px; }
+
+  /* Prescription */
+  .rx { background: var(--bg2); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; }
+  .rx-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+  .rx-head h2 { font-size: 9px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); margin: 0; }
+  .rx-head .sig { font-size: 10px; color: var(--muted); }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 12px; }
+  th { font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--line); }
+  tr:last-child td { border-bottom: none; }
+  td { color: var(--fg); }
+  td.dose { color: var(--muted); }
+
+  /* Footer */
+  .footer-note { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: 10px; text-align: center; }
+
+  /* Print btn */
+  .print-btn {
+    position: fixed; top: 14px; right: 14px;
+    background: var(--badge); color: var(--badge-fg);
+    border: none; padding: 7px 12px; border-radius: 8px;
+    font-size: 11px; font-weight: 600; cursor: pointer;
+  }
+  @media print { .print-btn { display: none; } }
+</style>
+</head>
+<body>
+  <button class="print-btn" onclick="window.print()">Print / PDF</button>
+
+  <div class="wrap">
+    <div class="brand">
+      <div class="logo">MedScribe</div>
+      <div class="meta">Sample SOAP Note · AI Generated</div>
+    </div>
+
+    <h1>Visit Summary — Rahul Verma</h1>
+    <p class="subtitle">A 34-year-old male · 5-day history of dry cough, worse at night.</p>
+
+    <div class="info-grid">
+      <div class="pill"><div class="k">Patient</div><div class="v">Rahul Verma · 34M</div></div>
+      <div class="pill"><div class="k">Doctor</div><div class="v">Dr. Shivam Singh</div></div>
+      <div class="pill"><div class="k">Date</div><div class="v">02 Jun 2026, 11:24 AM</div></div>
+      <div class="pill"><div class="k">Visit ID</div><div class="v">SES-2026-0602-014</div></div>
+    </div>
+
+    <div class="soap-grid">
+      <div class="soap-card">
+        <div class="header">
+          <div class="letter">S</div>
+          <div><div class="section-label">Subjective</div><h3>What the patient told you</h3></div>
+        </div>
+        <p>Dry, non-productive cough for 5 days — worse at night, disrupting sleep. No fever, no breathlessness. Mild nasal congestion, no sore throat. OTC cough syrup (Benadryl) used twice with no relief.</p>
+        <p><strong>History:</strong> No asthma, no allergies, no smoking. Father has hypertension.</p>
+      </div>
+
+      <div class="soap-card">
+        <div class="header">
+          <div class="letter">O</div>
+          <div><div class="section-label">Objective</div><h3>What you observed</h3></div>
+        </div>
+        <ul>
+          <li>General: Alert, comfortable, no respiratory distress</li>
+          <li>BP 122/78 · HR 76 · SpO₂ 98% · Temp 98.4°F</li>
+          <li>ENT: Mild posterior pharyngeal congestion, no exudate</li>
+          <li>Chest: Bilateral clear, no wheeze, no crepitations</li>
+          <li>Throat: Not injected; no tonsillar enlargement</li>
+        </ul>
+      </div>
+
+      <div class="soap-card">
+        <div class="header">
+          <div class="letter">A</div>
+          <div><div class="section-label">Assessment</div><h3>Most likely diagnosis</h3></div>
+        </div>
+        <p><strong>Acute viral URTI</strong> with post-viral cough. Likely self-limiting. Differential: early bronchitis, post-nasal drip. No red flags for pneumonia or asthma.</p>
+      </div>
+
+      <div class="soap-card">
+        <div class="header">
+          <div class="letter">P</div>
+          <div><div class="section-label">Plan</div><h3>What to do next</h3></div>
+        </div>
+        <ul>
+          <li>Steam inhalation 2–3× daily for 5 days</li>
+          <li>Warm fluids, honey-lemon water at bedtime</li>
+          <li>Avoid cold beverages and known triggers</li>
+          <li>Symptomatic meds — see prescription</li>
+          <li>Follow up in 5–7 days if no improvement</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="rx">
+      <div class="rx-head">
+        <h2>Prescription · Rx</h2>
+        <div class="sig">Dr. Shivam Singh · Reg. MCI/12-345</div>
+      </div>
+      <table>
+        <thead>
+          <tr><th>Medicine</th><th>Dose</th><th>Frequency</th><th>Duration</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Cetirizine</td><td class="dose">10 mg</td><td>1 tab · night</td><td>5 days</td></tr>
+          <tr><td>Ambroxol + Guaifenesin</td><td class="dose">30/100 mg</td><td>1 tab · twice daily</td><td>5 days</td></tr>
+          <tr><td>Paracetamol</td><td class="dose">500 mg</td><td>1 tab · SOS (fever)</td><td>5 days</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="footer-note">
+      Generated by MedScribe · Demo purposes only — not a real medical record.
+    </div>
+  </div>
+</body>
+</html>
