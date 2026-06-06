@@ -341,14 +341,6 @@ export default function LandingPage() {
               Free to start · No card required · Works in any browser
             </p>
           </div>
-
-          {/* Scroll cue — desktop only */}
-          <div className="absolute bottom-10 left-1/2 -translate-x-1/2 hidden md:flex flex-col items-center gap-2 text-white/25 z-10">
-            <div className="w-5 h-8 rounded-full border border-white/15 flex items-start justify-center pt-1.5">
-              <div className="w-1 h-1.5 bg-white/35 rounded-full animate-bounce" />
-            </div>
-            <span className="text-[10px] uppercase tracking-[0.2em]">Scroll</span>
-          </div>
         </section>
 
         {/* ══════════ DEMO MOCKUP ══════════ */}

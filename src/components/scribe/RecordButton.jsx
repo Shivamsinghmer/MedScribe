@@ -14,7 +14,7 @@ function getSupportedMimeType() {
   return types.find((t) => MediaRecorder.isTypeSupported(t)) ?? "";
 }
 
-export default function RecordButton({ sessionId, onTranscriptUpdate, onStructured, onStart, onStop }) {
+export default function RecordButton({ sessionId, onTranscriptUpdate, onStructured, onStart, onStop, onGeneratingStep }) {
   const [status, setStatus] = useState("idle"); // idle | recording | processing
   const [stream, setStream] = useState(null);
   const mediaRecorderRef = useRef(null);
@@ -83,17 +83,35 @@ export default function RecordButton({ sessionId, onTranscriptUpdate, onStructur
     await new Promise((r) => setTimeout(r, 1200));
 
     try {
+      // ── Step 1: Fetch accumulated raw transcript ─────────────────────
       const res = await fetch(`/api/session/${sessionId}`);
-      const { transcript } = await res.json();
+      const { transcript: rawTranscript } = await res.json();
 
-      if (transcript?.trim()) {
+      if (rawTranscript?.trim()) {
+        // ── Step 2: Clean / fix the transcript with AI ──────────────────
+        onGeneratingStep?.("cleaning");
+        let cleanedTranscript = rawTranscript;
+        try {
+          const cleanRes = await fetch("/api/clean-transcript", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ transcript: rawTranscript }),
+          });
+          const cleanData = await cleanRes.json();
+          if (cleanData.cleanedTranscript) cleanedTranscript = cleanData.cleanedTranscript;
+        } catch {
+          // fallback: use raw if cleaning fails
+        }
+
+        // ── Step 3: Generate SOAP note from cleaned transcript ──────────
+        onGeneratingStep?.("structuring");
         const structRes = await fetch("/api/structure", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ transcript, sessionId }),
+          body: JSON.stringify({ transcript: cleanedTranscript, sessionId }),
         });
         const structured = await structRes.json();
-        onStructured?.(structured, transcript);
+        onStructured?.(structured, cleanedTranscript);
       }
     } catch (err) {
       console.error("Structure error:", err);
@@ -151,14 +169,12 @@ export default function RecordButton({ sessionId, onTranscriptUpdate, onStructur
         />
       </div>
 
-      {/* Status text */}
-      <p className="text-sm text-muted-foreground font-medium text-center">
-        {isProcessing
-          ? "Generating SOAP note from conversation…"
-          : isRecording
-          ? "Recording · tap to stop"
-          : "Tap the mic to start the session"}
-      </p>
+      {/* Status text — only shown while idle or recording; generating state is owned by parent */}
+      {!isProcessing && (
+        <p className="text-sm text-muted-foreground font-medium text-center">
+          {isRecording ? "Recording · tap to stop" : "Tap the mic to start the session"}
+        </p>
+      )}
     </div>
   );
 }
