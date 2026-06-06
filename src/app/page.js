@@ -262,16 +262,16 @@ export default function LandingPage() {
         <Header />
 
         {/* ══════════ HERO ══════════ */}
-        <section className="relative min-h-[100dvh] flex flex-col md:justify-center overflow-hidden"
+        <section className="relative min-h-[100dvh] flex flex-col items-center justify-center overflow-hidden"
           style={{ backgroundColor: "#0d0d0d" }}>
 
-          {/* ── Video — fills entire screen ──────────────────────────── */}
+          {/* Video background */}
           <video
             autoPlay
             loop
             muted
             playsInline
-            className="absolute inset-0 w-full h-full object-cover object-center"
+            className="absolute inset-0 w-full h-full object-cover"
           >
             <source
               src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260418_115655_b4d9cd77-feed-43cd-a198-af78ebdf1f7a.mp4"
@@ -279,75 +279,71 @@ export default function LandingPage() {
             />
           </video>
 
-          {/* ── Overlays ─────────────────────────────────────────────── */}
-
-          {/* Thin top bar — only enough to keep nav text readable */}
-          <div aria-hidden className="absolute inset-x-0 top-0 h-20 pointer-events-none"
-            style={{ background: "linear-gradient(to bottom, rgba(0,0,0,0.45) 0%, transparent 100%)" }}
+          {/* Top gradient — ensures nav text readable over any video frame */}
+          <div aria-hidden className="absolute inset-x-0 top-0 h-40 pointer-events-none"
+            style={{ background: "linear-gradient(to bottom, rgba(0,0,0,0.6) 0%, transparent 100%)" }}
           />
 
-          {/* Bottom gradient — creates a readable surface for text on mobile.
-              Starts at 45% of screen height so the top 55% stays raw video. */}
-          <div aria-hidden className="absolute inset-x-0 bottom-0 pointer-events-none"
-            style={{ height: "65%", background: "linear-gradient(to top, rgba(5,5,5,0.97) 0%, rgba(5,5,5,0.88) 30%, rgba(5,5,5,0.55) 55%, transparent 100%)" }}
+          {/* Bottom gradient — fades video into next section */}
+          <div aria-hidden className="absolute inset-x-0 bottom-0 h-32 pointer-events-none"
+            style={{ background: "linear-gradient(to top, rgba(13,13,13,0.9) 0%, transparent 100%)" }}
           />
 
-          {/* ── Spacer: pushes content to the bottom on mobile ───────── */}
-          {/* On desktop this is hidden and md:justify-center takes over   */}
-          <div className="flex-1 md:hidden" />
+          {/* Vignette overlay */}
+          <div aria-hidden className="absolute inset-0 pointer-events-none"
+            style={{ background: "radial-gradient(ellipse 80% 70% at 50% 50%, transparent 0%, rgba(0,0,0,0.5) 100%)" }}
+          />
 
-          {/* ── Content ──────────────────────────────────────────────── */}
-          <div className="relative z-10 flex flex-col items-center text-center
-                          w-full max-w-4xl mx-auto px-5 sm:px-8
-                          pb-12 pt-6 md:py-28">
+          {/* Content */}
+          <div className="relative z-10 text-center w-full max-w-4xl mx-auto px-5 sm:px-8 pt-24 pb-20 md:pt-32 md:pb-28">
 
             {/* Badge */}
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-white/[0.2] bg-black/[0.3] text-xs font-medium mb-6 md:mb-10 text-white/75 backdrop-blur-md">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-white/[0.12] bg-white/[0.06] text-xs font-medium mb-8 md:mb-10 text-white/60 backdrop-blur-sm">
               <Sparkles className="w-3.5 h-3.5 shrink-0" />
               Made for India&apos;s doctors and patients
             </div>
 
             {/* Headline */}
             <h1
-              className="text-[3.2rem] leading-[0.97] sm:text-7xl md:text-8xl lg:text-[7rem] tracking-tight mb-5 md:mb-8 text-white"
-              style={{ fontFamily: "var(--font-display)", textShadow: "0 2px 24px rgba(0,0,0,0.6)" }}
+              className="text-[3.2rem] leading-[1] sm:text-7xl md:text-8xl lg:text-[7rem] tracking-tight mb-6 md:mb-8 text-white"
+              style={{ fontFamily: "var(--font-display)" }}
             >
               Your visit,
               <br />
-              <span className="text-white/45">remembered.</span>
+              <span className="text-white/40">remembered.</span>
             </h1>
 
             {/* Sub-headline */}
-            <p className="text-[0.9rem] sm:text-lg md:text-xl text-white/65 max-w-[260px] sm:max-w-lg md:max-w-2xl mx-auto leading-relaxed mb-8 md:mb-12">
-              Speak naturally — Hindi, English, or Hinglish.
-              <span className="hidden sm:inline"> Walk away with clinical notes, a real prescription, and a record that lasts.</span>
+            <p className="text-base sm:text-lg md:text-xl text-white/55 max-w-lg md:max-w-2xl mx-auto leading-relaxed mb-10 md:mb-12">
+              Speak with your doctor naturally — Hindi, English, or Hinglish.
+              Walk away with clinical notes, a real prescription, and a record that lasts.
             </p>
 
             {/* CTAs */}
-            <div className="flex flex-col xs:flex-row items-stretch xs:items-center gap-3 w-full xs:w-auto justify-center">
+            <div className="flex flex-col xs:flex-row items-center gap-3 justify-center">
               <Link
                 href="/sign-up?role=doctor"
-                className="group flex items-center justify-center gap-2 px-8 py-4 bg-white text-black rounded-2xl font-semibold text-sm hover:bg-white/90 transition-all shadow-2xl shadow-black/50 active:scale-[0.97]"
+                className="group w-full xs:w-auto flex items-center justify-center gap-2 px-8 py-4 bg-white text-black rounded-2xl font-semibold text-sm hover:bg-white/90 transition-all shadow-xl shadow-black/30 active:scale-[0.97]"
               >
                 I&apos;m a Doctor
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
               </Link>
               <Link
                 href="/sign-up?role=patient"
-                className="flex items-center justify-center gap-2 px-8 py-4 bg-white/[0.1] text-white border border-white/[0.3] rounded-2xl font-semibold text-sm hover:bg-white/[0.18] transition-all backdrop-blur-sm active:scale-[0.97]"
+                className="w-full xs:w-auto flex items-center justify-center gap-2 px-8 py-4 bg-white/[0.08] text-white border border-white/15 rounded-2xl font-semibold text-sm hover:bg-white/[0.14] transition-all backdrop-blur-sm active:scale-[0.97]"
               >
                 I&apos;m a Patient
               </Link>
             </div>
 
             {/* Fine print */}
-            <p className="mt-5 text-[11px] text-white/35 tracking-wide">
+            <p className="mt-6 text-xs text-white/30 tracking-wide">
               Free to start · No card required · Works in any browser
             </p>
           </div>
 
           {/* Scroll cue — desktop only */}
-          <div className="absolute bottom-8 left-1/2 -translate-x-1/2 hidden md:flex flex-col items-center gap-2 text-white/25 z-10">
+          <div className="absolute bottom-10 left-1/2 -translate-x-1/2 hidden md:flex flex-col items-center gap-2 text-white/25 z-10">
             <div className="w-5 h-8 rounded-full border border-white/15 flex items-start justify-center pt-1.5">
               <div className="w-1 h-1.5 bg-white/35 rounded-full animate-bounce" />
             </div>

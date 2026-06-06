@@ -29,7 +29,7 @@ export function Header() {
 					"flex justify-between md:grid md:grid-cols-3",
 					scrolled
 						? "h-12 max-w-4xl rounded-2xl border border-white/10 bg-black/80 px-5 backdrop-blur-xl shadow-2xl shadow-black/40"
-						: "h-14 max-w-7xl border-b border-transparent bg-black/20 backdrop-blur-sm px-4 md:px-10"
+						: "h-14 max-w-7xl border-b border-transparent bg-transparent px-4 md:px-10"
 				)}
 			>
 				{/* Col 1 — Logo */}
